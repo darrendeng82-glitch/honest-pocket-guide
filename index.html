@@ -1,0 +1,332 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123f38"><title>Honest Pocket Guide · Campus walks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f2d;--green:#00624e;--ink:#123e36;--gray:#486362;--line:#d6e1dd;--mint:#d9f1e5;font:16px/1.42 "Segoe UI",Arial,sans-serif;background:#fdfdfb}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:48px;min-height:48px;padding:10px 14px;border-radius:14px;line-height:1.28}button:hover{background:#eaf4ee}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #98380b;outline-offset:2px}svg{flex:none;vertical-align:middle}header,.row,.between,.brand,.tools,.badge,.search{display:flex;align-items:center;gap:10px}.between,header{justify-content:space-between}header{background:white;position:relative;z-index:2;box-shadow:0 1px 0 #123e361b;padding:12px 26px}.brand{gap:11px;font-size:1.26rem;letter-spacing:-.65px;font-weight:750;color:var(--ink)}.logo{background:var(--ink);display:grid;place-items:center;width:41px;height:41px;border-radius:14px;flex:none}.tools{gap:8px}.ic{padding:0;background:white;border:1px solid var(--line);width:48px;flex:none}.tools button{font-size:.93rem}.tools .ic{border-radius:50%}
+main{display:grid;grid-template-columns:clamp(390px,34vw,490px) auto;min-height:calc(100dvh - 72px)}#pane{grid-area:1/1;z-index:1;box-shadow:6px 0 22px #2538300b;background:#fff;padding:clamp(23px,2.35vw,40px)}#map{grid-area:1/2;position:sticky;top:0;height:calc(100dvh - 72px);min-height:540px;overflow:hidden;background:#e7ebde}#drawing{position:absolute;inset:0;width:100%;height:100%}.maptools{position:absolute;display:grid;gap:7px;right:22px;bottom:32px}.maptools button,.maplabel,.mapnorth{box-shadow:0 3px 12px #20372b1c;border:1px solid #1f3f3020}.maplabel,.mapnorth{position:absolute;top:22px;left:22px;background:#fff;padding:10px 15px;color:var(--ink);font-weight:650;border-radius:25px;font-size:.9rem}.mapnorth{left:auto;right:22px;display:flex;align-items:center;gap:3px;padding:9px 12px}.pin{position:absolute;transform:translate(-50%,-90%);display:flex;align-items:center;flex-direction:column;gap:3px;padding:3px;border-radius:8px;min-width:54px}.pin:hover{background:none;z-index:4}.pin i{display:grid;place-items:center;color:white;background:var(--ink);width:39px;height:39px;border:3px solid #fff;box-shadow:0 3px 8px #123e3650;border-radius:50% 50% 50% 5px;transform:rotate(-45deg)}.pin svg{transform:rotate(45deg)}.pin b,.starttag{font-size:.85rem;letter-spacing:-.2px;padding:4px 8px;background:#fffffff2;box-shadow:0 1px 6px #263a2517;border-radius:8px;white-space:nowrap}.pin.active i,.pin:hover i{background:#ad4715}.pin.active b{color:#fff;background:#934012}.starttag{position:absolute;transform:translate(-50%,8px);display:flex;align-items:center;gap:5px;font-weight:700;color:#183f87}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.95rem,2.45vw,2.45rem);letter-spacing:-1.2px;line-height:1.12;margin:8px 0 12px}h2{font-size:1.5rem;line-height:1.17;letter-spacing:-.65px;margin:10px 0}h3{font-size:1.02rem;margin:18px 0 8px}p,small{color:var(--gray)}p{margin:7px 0 15px}small{font-size:.88rem;line-height:1.4;display:block;font-weight:400;margin-top:3px}.eyebrow{color:var(--green);font-size:.78rem;font-weight:750;letter-spacing:1.4px;text-transform:uppercase}.search{padding:0 14px;border-radius:15px;border:1px solid #728b81;background:#f6f9f7;height:54px;margin:20px 0 22px;color:var(--gray)}.search input{background:none;width:100%;min-width:0;height:48px;border:0;color:#183731}.search input::placeholder{color:#50645f}.place{width:100%;padding:13px 3px;border-bottom:1px solid #e4eae7;text-align:left;justify-content:start;gap:13px;border-radius:0;line-height:1.35}.place strong{font-size:1.03rem}.place>span:nth-child(2){flex:1}.place .dist{font-size:.84rem;font-weight:550;color:var(--gray)}.spot{background:#def0e6;color:#095643;display:grid;place-items:center;border-radius:14px;width:46px;height:46px;flex:none}.c1,.c4{background:#f9e5d4;color:#85350e}.c2,.c5{background:#e1eafa;color:#274b85}.c3{background:#ede6f6;color:#65488f}.primary,.second,.option{width:100%;padding:14px 16px;margin-top:10px;border-radius:15px}.primary{background:var(--green);color:#fff;min-height:54px}.primary:hover{background:#004637}.second,.option{border:1px solid #70897e;color:#143f37}.link{color:var(--green);padding:8px 7px;text-decoration:underline;text-underline-offset:3px}.option{text-align:left;justify-content:start;align-items:start;line-height:1.5}.option svg{margin-top:2px}.option.on{background:#eff9f3;box-shadow:inset 0 0 0 1px var(--green);border-color:var(--green)}.option.on strong{color:var(--green)}.topline{margin-bottom:20px;gap:9px}.topline>div{flex:1}.notice{background:#edf4f1;border-radius:15px;padding:15px 17px;margin:14px 0;font-size:.97rem}.notice p{margin:5px 0 0}.badge{display:inline-flex;border-radius:22px;font-weight:700;font-size:.86rem;background:var(--mint);color:#064b39;padding:6px 12px;gap:6px}.warn{background:#fff0d0;color:#753800}.warn p{color:#683d15}.bad{background:#fce8e0;color:#8c3219}.turn{border-radius:20px;color:white;background:var(--ink);padding:21px;margin:16px 0 12px}.turn p{color:#e1f2ed;margin:0}.turn h1{font-size:1.92rem}.turn .eyebrow{color:#bdebcc}.turn>svg{margin-bottom:13px}.split{display:flex;gap:10px}.split>*{flex:1}.actions{flex-wrap:wrap;gap:4px;margin:4px 0 10px}.actions button{font-size:.9rem;padding:9px 10px;background:#f2f6f4}.actions button:hover{background:#dae9e1}.hr{height:1px;background:var(--line);margin:17px 0}.routeinfo{display:flex;gap:10px;align-items:center;margin:12px 0}.routeinfo>span{min-width:0}.pad{margin-top:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}dialog{border:0;border-radius:23px;background:white;color:#173631;padding:23px;width:min(460px,94%);max-height:92dvh}dialog::backdrop{background:#0d29248a}dialog select{background:white;border:1px solid #70897e;padding:10px;border-radius:10px;min-height:48px;max-width:100%}.toggle{width:100%;justify-content:space-between;line-height:1.45;text-align:left;padding:14px 4px}.toggle b{color:#723217;background:#fceade;padding:7px 12px;border-radius:20px}.toggle[aria-pressed=true] b{background:#d9f2e7;color:#085e44}#toast:not(:empty){background:#193933;color:white;font-weight:600;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:5;padding:10px 18px;border-radius:16px;pointer-events:none;max-width:92%}.mini{font-size:.86rem;color:var(--gray)}.trial{padding:9px 12px;background:#f1f0ff;border-radius:12px;font-size:.9rem;margin-bottom:12px}.dest{font-weight:700}.kicker{font-size:.9rem;font-weight:600;color:#36524d}.smallmap{height:200px;position:relative;overflow:hidden;border-radius:16px;background:#e4eadb}.smallmap svg{width:100%;height:100%}
+@media(max-width:840px){header{padding:8px 12px}.brand{font-size:1.07rem;gap:7px}.logo{width:35px;height:35px;border-radius:12px}.tools{gap:5px}.tools button{padding:0;border:0}.tools span{display:none}main{display:flex;flex-direction:column}#map{height:clamp(220px,33dvh,315px);min-height:0;position:relative;order:-1}#pane{padding:20px 20px 28px;border-radius:22px 22px 0 0;margin-top:-18px;flex:1}.mapnorth{top:9px;right:10px;font-size:12px;padding:6px 8px}.maplabel{font-size:.75rem;padding:6px 9px;top:9px;left:10px}.maptools{right:9px;bottom:25px;gap:4px}.maptools button{border-radius:50%}.pin b{display:none}.pin i{width:34px;height:34px}.pin{transform:translate(-50%,-72%);min-width:48px}.starttag{font-size:.71rem;transform:translate(-50%,4px)}.place{padding:10px 1px}.topline{margin-bottom:12px}.search{margin:13px 0 16px}.turn{padding:16px;margin:12px 0 8px}.turn>svg{float:left;margin:0 13px 12px 0}.turn h1{font-size:1.52rem}.turn p{clear:both}h1{font-size:1.8rem}.actions{justify-content:space-between}.notice{margin:10px 0;padding:12px}.place .dist{display:none}#pane:not(.home) .topline{margin-bottom:9px}#map.travelling{height:clamp(184px,27dvh,264px)}.travelling .maptools{display:none}}
+@media(max-width:370px){.brand{max-width:150px;line-height:1.1}.brand .logo{display:none}.place{gap:8px}#pane{padding:18px 14px}.actions button{padding:8px}.split{flex-wrap:wrap}.split>button{min-width:100px}.tools{gap:1px}}
+@media(max-width:840px) and (min-width:1px){.tools .studyicon{display:inline-flex}.maptools{display:none}.starttag{display:none}.maplabel{font-size:.7rem}.pin{padding:0}.pin.active{pointer-events:none}}
+@media(forced-colors:active){.option.on{outline:3px solid}.turn,.notice,.badge{border:1px solid}}
+@media(max-width:400px){.tools{gap:1px}.maplabel{padding:5px}.pin i{height:32px;width:32px}.topline{gap:6px}.brand{line-height:1.1}}@media(max-width:840px){.actions button{flex-wrap:wrap;white-space:normal}.pin:not(.active){background:transparent}}.actions button{max-width:100%}.place span{overflow-wrap:anywhere}header,.topline,.badge,.option,.split,.between,.actions,dialog label{overflow-wrap:anywhere}p,h1,h2,.dest{overflow-wrap:anywhere}#pane,header,.brand,.between>*,.topline>*,.search input{min-width:0}.row:not(.topline,.search,.maplabel){flex-wrap:wrap}.eyebrow.row{flex-wrap:nowrap}.search{position:relative}.toggle{flex-wrap:wrap}.toggle span{flex:1;min-width:120px}.tools .studyicon{min-width:48px}button{overflow-wrap:anywhere}.brand{font-weight:700}.place strong{font-weight:650}#pane .actions button{min-height:48px}input[type=search]{padding-right:0}
+
+.modes{display:flex;gap:5px;padding:4px;margin:0 0 19px;background:#edf4f1;border-radius:17px}
+.modes button,.modes span{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:650;font-size:.94rem;padding:8px 5px;line-height:1.2}
+.modes span{background:#123e36;color:white;border-radius:13px}
+.modes button{color:#123e36}
+dialog .modes{margin-top:5px}
+dialog input,.answer{display:block;background:#fff;border:1px solid #526d62;padding:10px;border-radius:10px;width:100%;min-height:48px;margin:6px 0 8px}
+dialog input::placeholder{color:#486362}
+dialog .step{border-left:3px solid #00624e;padding-left:14px;margin:0 4px 14px 8px}
+dialog .step strong{display:block;margin-bottom:3px}
+dialog .step p{margin:0}
+dialog button,dialog label,dialog strong,dialog select{min-width:48px;max-width:100%;overflow-wrap:anywhere}
+dialog select{min-width:64px}dialog .between{flex-wrap:wrap}dialog .between>h2{flex:1}
+dialog .toggle span{overflow-wrap:anywhere}
+.sr{top:0;left:0}
+.search,.option,.second,dialog select{border-color:#526d62}
+#map button:focus-visible,.maptools button:focus-visible{outline:3px solid #702707;box-shadow:0 0 0 6px white;z-index:6}
+:focus-visible{scroll-margin:14px}
+h1:focus-visible{outline-offset:4px;border-radius:4px}
+input[type=search]{font-size:1rem}
+button:disabled{cursor:default;opacity:1;background:#eff3f0;color:#425e53}
+.statusline{font-weight:650;color:#36524d;font-size:.91rem;display:flex;align-items:center;gap:7px;margin:4px 0 12px}
+#pane .badge{max-width:100%;align-items:center}
+#toast{overflow-wrap:anywhere}
+#map .pin b,.starttag{background:#fff}.pin.active i{background:#934012}#map .pin.active b{background:#934012}
+@media(max-width:840px){.modes{margin-bottom:14px}.brand{font-size:1.02rem}.pin:not(.active) i{height:29px;width:29px;border:2px solid white}.pin:not(.active) svg{width:16px;height:16px}.maplabel{max-width:66%;overflow-wrap:anywhere}.mapnorth{font-size:.75rem}.actions button{flex:1;padding-left:5px;padding-right:5px}.tools{flex-shrink:0}}
+@media(max-width:520px){.maplabel{font-size:12px}.mapnorth{font-size:12px}#map.travelling{height:clamp(165px,25dvh,237px)}.modes{flex-wrap:wrap}.modes>*{min-width:112px}}
+@media(max-width:355px){dialog{padding:16px}.tools{gap:0}.place .spot{height:40px;width:40px}}
+@media(forced-colors:active){button,.modes span{border:1px solid ButtonText}:focus-visible{outline-color:Highlight}}
+</style>
+<header><div class="brand"><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#b9f3c0" d="M4 25 13 5l6 13z"/><path fill="#fff" d="m15 9 5-4 8 21-8-5z"/><circle cx="12" cy="24" r="3.5" fill="#f7b371"/></svg></div>Honest Pocket Guide</div><div class="tools" id="tools"></div></header>
+<main><section id="pane" aria-label="Walking guide"></section><section id="map" aria-label="Illustrative campus map"></section></main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog><div id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></div><div id="toast" role="status"></div>
+<script>
+'use strict';
+const icons={"MapPin":[["path",{"d":"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"}],["circle",{"cx":"12","cy":"10","r":"3"}]],"Navigation":[["polygon",{"points":"3 11 22 2 13 21 11 13 3 11"}]],"Settings2":[["path",{"d":"M14 17H5"}],["path",{"d":"M19 7h-9"}],["circle",{"cx":"17","cy":"17","r":"3"}],["circle",{"cx":"7","cy":"7","r":"3"}]],"Volume2":[["path",{"d":"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"}],["path",{"d":"M16 9a5 5 0 0 1 0 6"}],["path",{"d":"M19.364 18.364a9 9 0 0 0 0-12.728"}]],"VolumeX":[["path",{"d":"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"}],["line",{"x1":"22","x2":"16","y1":"9","y2":"15"}],["line",{"x1":"16","x2":"22","y1":"9","y2":"15"}]],"ChevronRight":[["path",{"d":"m9 18 6-6-6-6"}]],"ArrowLeft":[["path",{"d":"m12 19-7-7 7-7"}],["path",{"d":"M19 12H5"}]],"Search":[["path",{"d":"m21 21-4.34-4.34"}],["circle",{"cx":"11","cy":"11","r":"8"}]],"Building2":[["path",{"d":"M10 12h4"}],["path",{"d":"M10 8h4"}],["path",{"d":"M14 21v-3a2 2 0 0 0-4 0v3"}],["path",{"d":"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"}],["path",{"d":"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"}]],"BookOpen":[["path",{"d":"M12 7v14"}],["path",{"d":"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"}]],"Coffee":[["path",{"d":"M10 2v2"}],["path",{"d":"M14 2v2"}],["path",{"d":"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"}],["path",{"d":"M6 2v2"}]],"Trees":[["path",{"d":"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"}],["path",{"d":"M7 16v6"}],["path",{"d":"M13 19v3"}],["path",{"d":"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"}]],"Landmark":[["path",{"d":"M10 18v-7"}],["path",{"d":"M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"}],["path",{"d":"M14 18v-7"}],["path",{"d":"M18 18v-7"}],["path",{"d":"M3 22h18"}],["path",{"d":"M6 18v-7"}]],"GraduationCap":[["path",{"d":"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"}],["path",{"d":"M22 10v6"}],["path",{"d":"M6 12.5V16a6 3 0 0 0 12 0v-3.5"}]],"Map":[["path",{"d":"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"}],["path",{"d":"M15 5.764v15"}],["path",{"d":"M9 3.236v15"}]],"Layers":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"}]],"Plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"Minus":[["path",{"d":"M5 12h14"}]],"LocateFixed":[["line",{"x1":"2","x2":"5","y1":"12","y2":"12"}],["line",{"x1":"19","x2":"22","y1":"12","y2":"12"}],["line",{"x1":"12","x2":"12","y1":"2","y2":"5"}],["line",{"x1":"12","x2":"12","y1":"19","y2":"22"}],["circle",{"cx":"12","cy":"12","r":"7"}],["circle",{"cx":"12","cy":"12","r":"3"}]],"SlidersHorizontal":[["path",{"d":"M10 5H3"}],["path",{"d":"M12 19H3"}],["path",{"d":"M14 3v4"}],["path",{"d":"M16 17v4"}],["path",{"d":"M21 12h-9"}],["path",{"d":"M21 19h-5"}],["path",{"d":"M21 5h-7"}],["path",{"d":"M8 10v4"}],["path",{"d":"M8 12H3"}]],"FlaskConical":[["path",{"d":"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"}],["path",{"d":"M6.453 15h11.094"}],["path",{"d":"M8.5 2h7"}]],"ArrowUp":[["path",{"d":"m5 12 7-7 7 7"}],["path",{"d":"M12 19V5"}]],"ArrowRight":[["path",{"d":"M5 12h14"}],["path",{"d":"m12 5 7 7-7 7"}]],"ArrowUpRight":[["path",{"d":"M7 7h10v10"}],["path",{"d":"M7 17 17 7"}]],"ShieldCheck":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"m9 12 2 2 4-4"}]],"Clock":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"M12 6v6l4 2"}]],"Check":[["path",{"d":"M20 6 9 17l-5-5"}]],"TriangleAlert":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}],["path",{"d":"M12 9v4"}],["path",{"d":"M12 17h.01"}]],"Compass":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"}]],"RotateCcw":[["path",{"d":"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"}],["path",{"d":"M3 3v5h5"}]],"X":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]],"Info":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"M12 16v-4"}],["path",{"d":"M12 8h.01"}]],"Flag":[["path",{"d":"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"}]],"BusFront":[["path",{"d":"M4 6 2 7"}],["path",{"d":"M10 6h4"}],["path",{"d":"m22 7-2-1"}],["rect",{"width":"16","height":"16","x":"4","y":"3","rx":"2"}],["path",{"d":"M4 11h16"}],["path",{"d":"M8 15h.01"}],["path",{"d":"M16 15h.01"}],["path",{"d":"M6 19v2"}],["path",{"d":"M18 21v-2"}]],"Footprints":[["path",{"d":"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"}],["path",{"d":"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"}],["path",{"d":"M16 17h4"}],["path",{"d":"M4 13h4"}]],"CircleHelp":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"}],["path",{"d":"M12 17h.01"}]],"Sparkles":[["path",{"d":"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"}],["path",{"d":"M20 2v4"}],["path",{"d":"M22 4h-4"}],["circle",{"cx":"4","cy":"20","r":"2"}]],"CheckCircle2":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"m9 12 2 2 4-4"}]],"RefreshCw":[["path",{"d":"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"}],["path",{"d":"M21 3v5h-5"}],["path",{"d":"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"}],["path",{"d":"M8 16H3v5"}]],"Eye":[["path",{"d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"}],["circle",{"cx":"12","cy":"12","r":"3"}]],"Undo2":[["path",{"d":"M9 14 4 9l5-5"}],["path",{"d":"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"}]],"ChevronDown":[["path",{"d":"m6 9 6 6 6-6"}]],"Vibrate":[["path",{"d":"m2 8 2 2-2 2 2 2-2 2"}],["path",{"d":"m22 8-2 2 2 2-2 2 2 2"}],["rect",{"width":"8","height":"14","x":"8","y":"5","rx":"1"}]],"Accessibility":[["circle",{"cx":"16","cy":"4","r":"1"}],["path",{"d":"m18 19 1-7-6 1"}],["path",{"d":"m5 8 3-3 5.5 3-2.36 3.5"}],["path",{"d":"M4.24 14.5a5 5 0 0 0 6.88 6"}],["path",{"d":"M13.76 17.5a5 5 0 0 0-6.88-6"}]],"Headphones":[["path",{"d":"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"}]],"Milestone":[["path",{"d":"M12 13v8"}],["path",{"d":"M12 3v3"}],["path",{"d":"M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"}]],"CheckCheck":[["path",{"d":"M18 6 7 17l-5-5"}],["path",{"d":"m22 10-7.5 7.5L13 16"}]],"PanelTopOpen":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"m15 14-3 3-3-3"}]],"Route":[["circle",{"cx":"6","cy":"19","r":"3"}],["path",{"d":"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"}],["circle",{"cx":"18","cy":"5","r":"3"}]],"CircleAlert":[["circle",{"cx":"12","cy":"12","r":"10"}],["line",{"x1":"12","x2":"12","y1":"8","y2":"12"}],["line",{"x1":"12","x2":"12.01","y1":"16","y2":"16"}]],"DoorOpen":[["path",{"d":"M11 20H2"}],["path",{"d":"M11 4.562v16.157a1 1 0 0 0 1.242.97L19 20V5.562a2 2 0 0 0-1.515-1.94l-4-1A2 2 0 0 0 11 4.561z"}],["path",{"d":"M11 4H8a2 2 0 0 0-2 2v14"}],["path",{"d":"M14 12h.01"}],["path",{"d":"M22 20h-3"}]],"Leaf":[["path",{"d":"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"}],["path",{"d":"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"}]],"Sun":[["circle",{"cx":"12","cy":"12","r":"4"}],["path",{"d":"M12 2v2"}],["path",{"d":"M12 20v2"}],["path",{"d":"m4.93 4.93 1.41 1.41"}],["path",{"d":"m17.66 17.66 1.41 1.41"}],["path",{"d":"M2 12h2"}],["path",{"d":"M20 12h2"}],["path",{"d":"m6.34 17.66-1.41 1.41"}],["path",{"d":"m19.07 4.93-1.41 1.41"}]],"Play":[["path",{"d":"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"}]],"UserRound":[["circle",{"cx":"12","cy":"8","r":"5"}],["path",{"d":"M20 21a8 8 0 0 0-16 0"}]],"Telescope":[["path",{"d":"m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"}],["path",{"d":"m13.56 11.747 4.332-.924"}],["path",{"d":"m16 21-3.105-6.21"}],["path",{"d":"M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"}],["path",{"d":"m6.158 8.633 1.114 4.456"}],["path",{"d":"m8 21 3.105-6.21"}],["circle",{"cx":"12","cy":"13","r":"2"}]],"Music":[["path",{"d":"M9 18V5l12-2v13"}],["circle",{"cx":"6","cy":"18","r":"3"}],["circle",{"cx":"18","cy":"16","r":"3"}]],"Dumbbell":[["path",{"d":"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"}],["path",{"d":"m2.5 21.5 1.4-1.4"}],["path",{"d":"m20.1 3.9 1.4-1.4"}],["path",{"d":"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"}],["path",{"d":"m9.6 14.4 4.8-4.8"}]],"Drama":[["path",{"d":"M10 11h.01"}],["path",{"d":"M14 6h.01"}],["path",{"d":"M18 6h.01"}],["path",{"d":"M6.5 13.1h.01"}],["path",{"d":"M22 5c0 9-4 12-6 12s-6-3-6-12c0-2 2-3 6-3s6 1 6 3"}],["path",{"d":"M17.4 9.9c-.8.8-2 .8-2.8 0"}],["path",{"d":"M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7"}],["path",{"d":"M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4"}]],"LibraryBig":[["rect",{"width":"8","height":"18","x":"3","y":"3","rx":"1"}],["path",{"d":"M7 3v18"}],["path",{"d":"M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"}]],"Presentation":[["path",{"d":"M2 3h20"}],["path",{"d":"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"}],["path",{"d":"m7 21 5-5 5 5"}]]};
+const $=id=>document.getElementById(id), pane=$('pane'),map=$('map'),dlg=$('modal');
+function icon(key,n=21){return '<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+icons[key].map(([tag,attr])=>'<'+tag+' '+Object.entries(attr).map(([k,v])=>k+'="'+v+'"').join(' ')+'/>').join('')+'</svg>'}
+function btn(a,t,i='',cl='second',attr=''){return '<button class="'+cl+'" data-a="'+a+'" '+attr+'>'+(i?icon(i):'')+t+'</button>'}
+const ib=(a,i,l)=>btn(a,'',i,'ic','aria-label="'+l+'" title="'+l+'"'),primary=(a,t,i)=>btn(a,t,i,'primary');
+const places=[
+['Teaching Block A','East Entrance','West Entrance','the clock tower','GraduationCap',650,285,420,'right','Step-free approach'],
+['Campus Library','North Entrance','South Entrance','the book sculpture','LibraryBig',328,245,440,'left','Ramp beside the steps'],
+['Student Centre','Main Entrance','Garden Entrance','the fountain','Coffee',679,505,400,'right','Level path'],
+['Arts Hall','South Entrance','North Entrance','the stone arch','Drama',239,452,510,'left','Steps at the door'],
+['Science Building','West Entrance','East Entrance','the sundial','Telescope',504,145,540,'right','Access unknown'],
+['Sports Centre','Gate A','Gate B','the tennis courts','Dumbbell',806,355,610,'right','Ramp at Gate A']];
+const schedule=['A1 B2 C3','A2 B1 C3','B3 C1 A2','B3 C2 A1','C2 A3 B1','C1 A3 B2','A1 C3 B2','A2 C3 B1','C2 B1 A3','C1 B2 A3','B3 A2 C1','B3 A1 C2'];
+let phase='home',dest=0,path=0,draft=0,sound=false,buzz=false,zoom=1,trial='',code='Demo',round=0,log=[],t0=performance.now(),loss=null,err=0,actions=0,lastFocus=null,saying='',toastTimer,session=0,firstRecovery=null,staged=false,prev='walk',query='',offCause='sign',pendingTrial=null;
+const d=()=>places[dest],dist=(r=path)=>d()[7]+(r?-60:0),mins=r=>Math.ceil(dist(r)/75),routeName=r=>r?'Garden path':'Main walk',turn=()=>path?(d()[8]=='left'?'right':'left'):d()[8],direction=()=>turn()=='right'?'ArrowRight':'ArrowLeft',instruction=()=>'Turn '+turn()+' at '+d()[3]+'.';
+function record(evt,value=''){log.push([code,round,trial||'Demo',session,Math.round(performance.now()-t0),dest+1,path,phase,evt,value,Number(sound),Number(buzz),err])}
+function note(v){$('toast').textContent=v;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',2400)}
+function say(msg){saying=msg;if(!sound)return;if(!window.speechSynthesis){note('Speech unavailable. Follow the text.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(msg);u.lang='en-US';u.rate=.93;u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))note('Speech unavailable. Follow the text.')};speechSynthesis.speak(u)}
+function pulse(){if(buzz){let v=navigator.vibrate?.(phase=='uncertain'?[120,120,120]:phase=='off'?400:120);record('vibration_request',v?'accepted':'unsupported');if(!v)note('Vibration unavailable. Use the on-screen cue.')}}
+function stop(){window.speechSynthesis?.cancel();if(navigator.vibrate)navigator.vibrate(0)}
+function campus(){
+ let seed=45,rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ let art='<rect x="-900" y="-500" width="3000" height="2000" fill="#e9edde"/>';
+ let roads=['M-200 136 Q280 102 420 59 T1200 10','M-160 650 Q200 510 396 594T1240 656','M120 -300L155 295 Q197 570 84 1000','M383 -200L424 335L392 850','M887 -180L880 440Q855 602 790 1000','M-50 330Q180 300 430 356L1050 440','M710 -50L701 185L774 413L774 600'];
+ for(let w of [30,25])for(let r of roads)art+='<path d="'+r+'" fill="none" stroke="'+(w==30?'#d7dacc':'#fffef9')+'" stroke-width="'+w+'"/>';
+ art+='<path d="M-100 426Q42 341 80 388T104 504Q70 550 -99 573ZM561 675Q616 596 703 649T855 787L421 829Z" fill="#acd6dd" stroke="#cde5d7" stroke-width="14"/>';
+ function building(x,y,w,h,r=0){return '<g transform="translate('+x+' '+y+') rotate('+r+')"><rect y="7" width="'+w+'" height="'+h+'" rx="5" fill="#b6b6a9"/><rect width="'+w+'" height="'+h+'" rx="4" fill="#eadcc9" stroke="#cdbfae" stroke-width="2"/><rect x="6" y="6" width="'+(w-12)+'" height="'+(h-12)+'" rx="2" fill="#ded0bb" stroke="#f6eada" stroke-width="2"/></g>'}
+ for(let [x,y,w,h,a] of [[5,160,70,101,-8],[208,138,45,108,-7],[272,164,89,40,-6],[269,234,64,34,-6],[503,103,110,51,-4],[575,146,38,63,-4],[479,243,57,48,8],[582,226,66,81,0],[578,299,36,32,0],[669,301,47,32,0],[757,242,73,80,-12],[621,466,92,52,6],[666,514,44,36,6],[174,418,106,53,-6],[218,489,76,37,-6],[311,394,47,103,8],[802,468,43,62,4],[510,455,47,56,4],[60,14,53,61,0],[907,127,117,87,10],[880,534,88,67,10],[207,645,125,91,12],[448,694,62,59,0]])art+=building(x,y,w,h,a);
+ art+='<g transform="translate(734 120) rotate(-7)"><rect width="104" height="91" rx="7" fill="#93c2a8"/><path d="M12 12H92V79H12ZM12 45H92M52 12V79M29 12V79M75 12V79" stroke="#f5fff4" stroke-width="2" fill="none"/></g>';
+ for(let [x,y] of [[234,338],[511,392],[620,82],[306,302],[865,271],[784,589],[345,559],[593,565],[373,160],[576,420],[221,387],[65,221],[34,641],[913,385],[824,53],[735,495],[350,680],[51,580],[426,214]]){
+ for(let j=0;j<12;j++){let X=x+rand()*84-42,Y=y+rand()*54-27,r=5+rand()*6;art+='<circle cx="'+(X+1)+'" cy="'+(Y+3)+'" r="'+r+'" fill="#88aa85"/><circle cx="'+X+'" cy="'+Y+'" r="'+r+'" fill="'+['#b2d29f','#a2c99b','#c3dcae'][j%3]+'"/>'}}
+ for(let [x,y,r,s] of [[225,592,10,'CAMPUS DRIVE'],[769,395,7,'COLLEGE ROAD'],[407,325,-94,'UNIVERSITY WALK'],[107,483,-88,'LAKE WALK']])art+='<text transform="translate('+x+' '+y+') rotate('+r+')" font-size="11" fill="#284338" paint-order="stroke" stroke="white" stroke-width="3" letter-spacing="2" font-weight="600">'+s+'</text>';
+ return art}
+const base=campus();
+function draw(){
+ let home=phase=='home',r=phase=='plan'?draft:path, x=d()[5],y=d()[6], fork=r?(d()[8]=="right"?x+72:x-72):446,fy=Math.min(y+55,538),start=[456,602], route='M456 602 L'+fork+' 565 V'+fy+' H'+x+' V'+y;
+ if(dest==4&&!r){fork=446}
+ let atEnd=['near','wrong','done'].includes(phase),pos=home||phase=='plan'||phase=='walk'?start:atEnd?[x,y]:phase=='back'?[x,fy]:phase=='off'?[fork+(turn()=='left'?53:-53),fy]:[fork,fy];
+ let W=map.clientWidth,H=map.clientHeight,small=W<580, boxW=Math.max(small?1020:870,(small?765:610)*W/H)/zoom,boxH=boxW*H/W,cx=zoom==1?(small?510:490):home?487:pos[0],cy=zoom==1?(small?395:360):home?372:pos[1];
+ let point=(a,b)=>'left:'+((a-cx)/boxW*100+50)+'%;top:'+((b-cy)/boxH*100+50)+'%;';
+ let lines=home?'':'<path d="'+route+'" stroke="#fff" fill="none" stroke-width="18" stroke-linejoin="round"/><path d="'+route+'" stroke="#00624e" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" '+(['uncertain','landmark','checking'].includes(phase)?'stroke-dasharray="16 10"':'')+'/>';
+ let ring=[ 'uncertain','landmark','checking' ].includes(phase)?'<circle r="76" fill="#f3bc5240" stroke="#753800" stroke-dasharray="9 7" stroke-width="3"/>':'';
+ let pt='<g transform="translate('+pos.join(' ')+')">'+ring+'<circle r="32" fill="#2760cf24"/><circle r="16" fill="#245ac1" stroke="white" stroke-width="5"/><path d="M0 -10L-7 7L0 3L7 7Z" fill="white"/></g>';
+ 
+ const occupied=[];
+ function pinPoint(px,py){
+   if(!home||innerWidth>840)return point(px,py);
+   let xx=Math.min(W-25,Math.max(25,((px-cx)/boxW+.5)*W)),yy=Math.min(H-45,Math.max(48,((py-cy)/boxH+.5)*H-10));
+   let choices=[];for(let i=25;i<=W-24;i+=4)for(let j=62;j<=H-43;j+=4)if(!occupied.some(([x,y])=>Math.abs(i-x)<49&&Math.abs(j-y)<49))choices.push([i,j,(xx-i)**2+(yy-j)**2]);
+   let [a,b]=choices.sort((u,v)=>u[2]-v[2])[0]||[xx,yy];occupied.push([a,b]);return 'left:'+a+'px;top:'+b+'px;transform:translate(-50%,-50%);'
+ }
+ let pin=places.map((v,i)=>{let px=v[5],py=v[6];if(home&&query.trim()&&!v.slice(0,2).join(' ').toLowerCase().includes(query.trim().toLowerCase())||!home&&i!=dest||Math.abs(px-cx)>boxW*.48||Math.abs(py-cy)>boxH*.48)return '';
+ let label='<b>'+v[0]+'</b><i>'+icon(v[4],19)+'</i>';
+ return home?'<button class="pin" aria-label="Choose '+v[0]+'" data-a="pick'+i+'" style="'+pinPoint(px,py)+'">'+label+'</button>':'<div class="pin active" style="'+pinPoint(px,py)+'">'+label+'</div>'}).join('');
+ map.innerHTML='<svg id="drawing" viewBox="'+[cx-boxW/2,cy-boxH/2,boxW,boxH].join(' ')+'" aria-hidden="true">'+base+lines+pt+'</svg>'+pin+(home&&zoom==1?'<span class="starttag" style="'+point(...start)+'">'+icon('BusFront',15)+'Bus stop</span>':'')+'<div class="maplabel row">'+icon('Map',17)+'Campus simulation</div><div class="mapnorth">'+icon('Navigation',16)+' N</div><div class="maptools">'+ib('zin','Plus','Zoom in')+ib('zout','Minus','Zoom out')+ib('resetmap','LocateFixed','Reset map')+'</div>';
+}
+const notice=(title,body,cl='')=>'<div class="notice '+cl+'"><strong>'+title+'</strong><p>'+body+'</p></div>';
+function list(){
+ let a=places.map((p,i)=>!p.slice(0,2).join(' ').toLowerCase().includes(query.trim().toLowerCase())?'':btn('pick'+i,'<span class="spot c'+i+'">'+icon(p[4],24)+'</span><span><strong>'+p[0]+'</strong><small>'+p[1]+'</small></span><span class="dist">'+p[7]+' m</span>'+icon('ChevronRight',18),'','place')).join('');
+ $('places').innerHTML=a||'<p>No matching entrance. Try “Library” or clear the search.</p>'; $('counter').textContent=(a.match(/data-a=/g)||[]).length+((a.match(/data-a=/g)||[]).length===1?' place':' places')
+}
+function cue(){
+ const a=d(),land=a[3],ins=instruction(),ent=a[1];
+ return ({
+ walk:['On route','Turn '+turn()+' in 80 m','Look for '+land+'.',direction()],
+ uncertain:['Location uncertain','Let’s check your position','The signal is weak. Pause at a safe spot and check a landmark.','CircleHelp'],
+ landmark:['Check a landmark','Can you see '+land+'?','Check the sign in front of you before continuing.','Eye'],
+ off:['Off route','Return to the fork',offCause==='turn'?'You chose the other branch. Return to the fork or check the landmark before continuing.':'The sign differs from the planned route. You can recheck it or retrace your steps.','Undo2'],
+ checking:['Checking position','Waiting for a location update','Keep the last direction in view. A new position must match the planned path.','LocateFixed'],
+ back:['Back on route','Go straight for 60 m','The latest position matches the route. Look for '+ent+'.','ArrowUp'],
+ near:['Near destination','Do you see '+ent+'?','Compare the entrance name on the sign with your destination.','DoorOpen'],
+ wrong:['Different entrance','Continue to '+ent,'Stay by the building and follow the entrance signs. Your destination has not changed.','Milestone'],
+ done:['Arrival confirmed','You’ve arrived','You confirmed '+a[0]+', '+ent+'.','CheckCircle2']
+ })[phase]}
+function render(focus=true,announce=true){
+ let a=d(),home=phase=='home',plan=phase=='plan',s='';
+ if(!$('tools').children.length)$('tools').innerHTML=btn('study','<span>Study tools</span>','FlaskConical','studyicon','aria-label="Study tools"')+ib('settings','SlidersHorizontal','Guidance settings')+ib('help','CircleHelp','Help');
+ if(trial)s+='<div class="trial">'+code+' &nbsp; / &nbsp; Trial '+round+' &nbsp; / &nbsp; '+trial+' &nbsp; '+(sound?'Speech on':'Visual')+(buzz?' + vibration':'')+'</div>';
+ if(home){
+ s+='<div class="modes" role="group" aria-label="Travel mode"><span>'+icon('Footprints')+'Walking</span>'+btn('transit','Transit','BusFront','')+'</div><div class="eyebrow row">'+icon('LocateFixed',17)+'Campus bus stop</div><h1>Where to?</h1><p>Choose a building and its entrance.</p><label class="search">'+icon('Search')+'<input type="search" id="query" aria-label="Search buildings or entrances" placeholder="Search buildings or entrances"></label><div class="between"><strong>Campus destinations</strong><span id="counter" class="mini" aria-live="polite"></span></div><div id="places"></div>';
+ }else{
+ s+='<div class="row topline">'+ib(plan?'home':'exit','ArrowLeft',plan?'Back to destinations':'Leave guidance')+'<div class="dest">'+a[0]+'<small>'+a[1]+'</small></div>'+ib('overview','Map','Route overview')+'</div>';
+ if(plan){
+ s+='<div class="eyebrow">Walking from the bus stop</div><h1>Choose your path</h1><p>Look for '+a[3]+' on the way to the '+a[1]+'.</p>'+(trial?[0]:[0,1]).map(i=>btn('route'+i,'<span><strong>'+routeName(i)+' &nbsp; '+mins(i)+' min</strong><small>'+dist(i)+' m · '+(i?'Passage access unknown':a[9])+'</small></span>',i==draft?'CheckCircle2':'Route','option '+(i==draft?'on':''),'aria-pressed="'+(i==draft)+'"')).join('')+notice('Your entrance',a[1]+'. '+(draft?'Check the garden gate before continuing.':a[9]+'.'))+primary('start','Start walking','Footprints')+btn('settings','Guidance settings','SlidersHorizontal');
+ }else{
+ let [status,title,detail,ic]=cue(),warn=['uncertain','landmark','checking'].includes(phase),bad=['off','wrong'].includes(phase),big=['walk','back','done'].includes(phase);
+ s+='<div class="badge '+(warn?'warn':bad?'bad':'')+'">'+icon(warn?'CircleHelp':bad?'TriangleAlert':'CheckCircle2',17)+status+'</div>'+(big?'<div class="turn">'+icon(ic,40)+'<h1>'+title+'</h1><p>'+detail+'</p></div>':'<h1>'+title+'</h1><p>'+detail+'</p>');
+ if(phase=='uncertain')s+='<div class="statusline">'+icon('Info',18)+'Low location confidence · simulated</div>';
+ if(warn||phase=='off')s+='<div class="notice"><div class="eyebrow">Last direction</div>'+instruction()+'</div>';
+ if(phase!='done')s+='<div class="actions row">'+btn('replay','Replay','RotateCcw','')+btn('audio',sound?'Mute':'Voice off',sound?'Volume2':'VolumeX','','aria-pressed="'+sound+'"')+btn('overview','Route','Map','')+'</div>';
+ s+=({
+ walk:'<h2 style="font-size:1.05rem;letter-spacing:0">Which way at the fork?</h2><div class="split">'+btn('left','Left','ArrowLeft')+btn('right','Right','ArrowRight')+'</div><small class="pad">Choose a direction to advance the simulated walk.</small>',
+ uncertain:primary('inspect','Check a landmark','Eye')+btn('why','Why am I unsure?','CircleHelp'),
+ landmark:primary('yes','Yes, I see it','Check')+btn('no','No, the sign is different','X')+btn('cancelinspect','Cancel','','link'),
+ off:primary('return','Go back to the fork','Undo2')+btn('reject','Recheck the sign','Eye'),
+ checking:primary('fix','Simulate location update','LocateFixed')+btn('undo','Undo correction','Undo2')+'<small>'+(trial?'Facilitator action. Wait for the next scripted reading.':'The next reading is scripted for this practice walk.')+'</small>',
+ back:primary('continue','Continue to the entrance','Footprints')+btn('inspect','Check again','Eye'),
+ near:primary('confirm','Yes, I see '+a[1],'Check')+btn('mismatch','No, a different entrance','X'),
+ wrong:primary('approach','Check the next entrance','DoorOpen')+btn('undoEntrance','Undo','Undo2'),
+ done:primary('reopen','Reopen guidance','RotateCcw')+btn('finish','End walk','Flag')
+ })[phase];
+ if(phase=='walk'||phase=='back')s+='<div class="hr"></div><div class="row routeinfo">'+icon('Flag')+'<span><b>'+a[1]+'</b><small>'+routeName(path)+' · '+(phase=='walk'?dist()+' m total':'60 m remaining')+'</small></span></div>';
+ }
+ }
+ pane.innerHTML=s;pane.className=home?'home':'';map.className=home||plan?'':'travelling'; if(home){$('query').value=query;list();$('query').oninput=e=>{query=e.target.value;list();draw()}}
+ draw();
+ if(focus){let el=pane.querySelector('h1');el.tabIndex=-1;el.focus({preventScroll:true});window.scrollTo(0,0)}
+ if(announce){let msg=home?'Choose a destination':plan?a[0]+'. Choose a route.':cue().slice(0,3).join('. ');$('live').textContent=msg;if(!home&&!plan){say(msg);pulse()}}
+}
+function transition(to,focus=true){
+ if(to=='uncertain')staged=true;
+ let t=performance.now();if(to=='uncertain'&&loss===null)loss=t;if(to=='checking')prev=phase;
+ phase=to;record('state',to);render(focus);
+ const run=session;
+ if(!['home','plan'].includes(phase))requestAnimationFrame(()=>requestAnimationFrame(()=>{if(session===run&&phase===to)record('paint_proxy_ms_'+to,Math.round(performance.now()-t))}))
+}
+function recover(kind){if(loss!=null){let dt=Math.round(performance.now()-loss);record('recovery_'+kind+'_ms',dt);if(firstRecovery===null)firstRecovery=dt;loss=null}}
+function begin(pid='Demo',seq=0){
+ stop();clearTimeout(toastTimer);$('toast').textContent='';offCause='sign';prev='walk';session++;query='';t0=performance.now();phase='home';loss=firstRecovery=null;err=0;staged=false;actions=0;trial='';zoom=1;code=pid;round=seq;dest=0;path=draft=0;
+ if(pid!='Demo'){trial=schedule[Number(pid.slice(1))-1].split(' ')[seq-1];sound=trial[0]!='A';buzz=trial[0]=='C';dest=Number(trial[1])-1;phase='plan'}
+ record('session_start',pid);render(session!==1)
+}
+function modal(title,body){
+ if(!dlg.open)lastFocus=document.activeElement;
+ dlg.innerHTML='<div class="between"><h2 id="dialogTitle">'+title+'</h2>'+ib('close','X','Close dialog')+'</div>'+body+'<p aria-live="polite" class="mini" id="feedback"></p>';
+ if(!dlg.open)dlg.showModal();
+ dlg.scrollTop=0;const t=$('dialogTitle');t.tabIndex=-1;t.focus({preventScroll:true});
+}
+function close(){if(dlg.open)dlg.close();if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else if(lastFocus?.dataset.a)([...document.querySelectorAll('button[data-a="'+lastFocus.dataset.a+'"]')].find(x=>x.closest('#pane')&&lastFocus.dataset.a==='settings')||document.querySelector('button[data-a="'+lastFocus.dataset.a+'"]'))?.focus()}
+dlg.oncancel=e=>{e.preventDefault();if(phase==='home')stop();close()};
+function settings(){
+ let toggle=(a,t,desc,b)=>btn(a,'<span>'+t+'<small>'+desc+'</small></span><b>'+(b?'On':'Off')+'</b>','','toggle','aria-pressed="'+b+'"');
+ modal('Guidance settings',toggle('speech','Spoken directions','Keep text visible with speech.',sound)+toggle('haptic','Vibration','Optional pulses on supported devices.',buzz)+notice('Device check',('vibrate'in navigator?'The vibration API is available. Check the device for a physical pulse.':'No vibration API detected. Follow the visual cues.')+' Speech depends on the installed voices.')+btn('sample','Test enabled cues','Play')+primary('close','Done','Check'))
+}
+function openStudy(){
+ let options=(n,f,p)=>Array.from({length:n},(_,i)=>'<option '+(p==i+1?'selected':'')+' value="'+(i+1)+'">'+f(i+1)+'</option>').join('');
+ modal('Study tools','<p>Use participant codes only. New trials replace the active walk and keep this tab’s event log.</p><div class="between"><label>Student <select id="pid">'+options(12,i=>'P'+String(i).padStart(2,'0'),+code.slice(1))+'</select></label><label>Trial <select id="seq">'+options(3,i=>i,round)+'</select></label></div><div id="assigned" class="notice"></div>'+primary('trial','Load assigned walk','Play')+btn('demo','Reset to practice','RotateCcw')+(trial||phase=='home'||phase=='plan'?'':'<h3>Simulated events</h3><p class="mini">Use during a practice walk. Injected events are marked in the log.</p><select style="width:100%" aria-label="Event" id="inject">'+['walk','uncertain','landmark','off','checking','back','near','wrong','done'].slice(0,-1).map(v=>'<option>'+v+'</option>').join('')+'</select>'+btn('inject','Apply event','Flag'))+'<h3>Event log · '+log.length+' rows</h3><small>Only in this tab. Export before closing or reloading. Save the observations separately.</small>'+btn('export','Export CSV','PanelTopOpen')+btn('clear','Clear log','','link'));
+ const update=()=>{const t=schedule[+$('pid').value-1].split(' ')[+$('seq').value-1];$('assigned').textContent=t+' · '+places[+t[1]-1][0]+' · '+({A:'Visual only',B:'Visual + speech',C:'Visual + speech + optional vibration'})[t[0]]};
+ $('pid').onchange=$('seq').onchange=update;update()
+}
+function download(){
+ const rows=[['code','trial','assignment','session','elapsed_ms','destination','route_index','state','event','value','speech_on','vibration_on','wrong_turns'],...log];
+ let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='PocketGuide_events.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);modal('Export event log','<p>If the CSV download is blocked, select and copy all rows into a text file with a .csv extension.</p><textarea id="backup" style="width:100%;height:180px" aria-label="CSV event log" readonly></textarea>'+btn('selectcsv','Select all rows')+primary('close','Done'));$('backup').value=csv;
+}
+function askExit(){modal('Leave this walk?','<p>This ends guidance. Your event log stays available in Study tools.</p>'+primary('leave','End and return home')+btn('close','Keep walking'))}
+function loadPending(){
+ const [pid,n]=pendingTrial;pendingTrial=null;
+ if(phase!=='home')record('session_end','replaced');
+ close();if(pid==='Demo')sound=buzz=false;begin(pid,n)
+}
+function locationText(){
+ if(phase==='plan'||phase==='walk')return 'Campus bus stop. The fork by '+d()[3]+' is 80 m ahead.';
+ if(['uncertain','landmark','checking'].includes(phase))return 'Low confidence. Last known approach to '+d()[3]+'. Check a sign before proceeding.';
+ if(phase==='off')return 'The route and your last choice disagree. Check the sign or return to the fork.';
+ if(phase==='back')return 'A new simulated reading matches the last leg. Walk straight for 60 m.';
+ if(phase==='done')return 'You confirmed '+d()[1]+'. Reopen guidance to correct your answer.';
+ return 'Near '+d()[0]+'. The right entrance still needs your confirmation.'
+}
+function transit(a){
+ const exit=btn('close','Return to walking','Footprints','link');
+ if(a==='transitSpeak'){
+   let msg=$('railCue').textContent;
+   if(!window.speechSynthesis){$('feedback').textContent='Speech unavailable. Use the written steps.';return}
+   stop();let u=new SpeechSynthesisUtterance(msg);u.lang='en-US';let fb=$('feedback');u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fb.textContent='Speech unavailable. Use the written steps.'};speechSynthesis.speak(u);fb.textContent='Speech requested. The written steps stay visible.';return
+ }
+ stop();
+ if(a==='transitMute'){$('feedback').textContent='Reading stopped.';return}
+ const read='<div class="actions row">'+btn('transitSpeak','Read aloud','Volume2','')+btn('transitMute','Stop','VolumeX','')+'</div>';
+ const sheet=(title,msg,actions)=>modal(title,'<div class="eyebrow">Transit simulation</div><div id="railCue">'+msg+'</div>'+actions+read+exit);
+ if(a==='transit'){
+  modal('Ask the transit guide','<div class="eyebrow">From TBS · Scripted example</div><p>Try the trip to Bukit Bintang. This guide only knows one example. It has no live timetable or microphone.</p><label>Destination or question<input id="railQuery" maxlength="96" placeholder="Where is Bukit Bintang?"></label>'+primary('transitAsk','Ask guide','Sparkles')+btn('transitPlan','Use TBS to Bukit Bintang','Route')+exit);
+  $('railQuery').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go('transitAsk')}};return
+ }
+ if(a==='transitAsk'&&!/bukit\s+bintang/i.test($('railQuery').value)){
+  $('feedback').textContent='I can only show Bukit Bintang from TBS. Use the example below the question or return to walking.';$('railQuery').focus();return
+ }
+ if(a==='transitPlan'||a==='transitAsk'){
+  sheet('TBS to Bukit Bintang',notice('One transfer · 35–50 min','Illustrative estimate from the Phase 2 scenario. Station access and service times are unknown.')+'<div class="step"><strong>1. Bandar Tasik Selatan</strong><p>Follow the LRT signs to Plaza Rakyat.</p></div><div class="step"><strong>2. Plaza Rakyat</strong><p>Use the link to Merdeka MRT.</p></div><div class="step"><strong>3. Merdeka</strong><p>Check signs for the Kajang direction and Bukit Bintang.</p></div>',primary('transitTransfer','Confirm journey','Check')+btn('transit','Edit request'));return
+ }
+ if(a==='transitTransfer'){
+  sheet('Check the transfer sign',notice('At Plaza Rakyat','Can you see the link to Merdeka MRT? Check the sign before changing trains.'),primary('transitNext','Yes, show next steps','ArrowRight')+btn('transitMiss','I missed my stop','Undo2')+btn('transitPlan','Back to plan'));return
+ }
+ if(a==='transitMiss'){
+  sheet('Preview a correction',notice('Position unknown','The guide cannot locate the train. In this example, check the next station with staff, then return to Plaza Rakyat for the Merdeka link. Your current plan stays active until you confirm.','warn'),primary('transitReturn','Confirm revised plan','Check')+btn('transitTransfer','Cancel'));return
+ }
+ if(a==='transitReturn'){
+  sheet('Return to Plaza Rakyat','<p>Check the return platform with station staff. Look for the Plaza Rakyat sign before resuming the transfer.</p>',primary('transitTransfer','I see Plaza Rakyat','Eye')+btn('transitTransfer','Undo revised plan'));return
+ }
+ if(a==='transitNext'){
+  sheet('Continue to Bukit Bintang','<p>At Merdeka, check the MRT signs for the Kajang direction. Compare the station sign with Bukit Bintang before getting off.</p>',primary('transitDone','I see Bukit Bintang','Check')+btn('transitTransfer','Recheck the transfer'));return
+ }
+ if(a==='transitDone')sheet('Station confirmed','<p>You confirmed Bukit Bintang in this simulation.</p>',btn('transitNext','Undo confirmation','RotateCcw'))
+}
+
+function go(a){
+ record('action',a);let active=document.activeElement;
+ if(a=='close'){if(phase==='home')stop();close();return}
+ if(a.startsWith('transit')){transit(a);return}
+ if(a=='settings'){settings();return}
+ if(a=='study'){openStudy();return}
+ if(a=='speech'||a=='haptic'){
+ if(a=='speech'){sound=!sound;stop()}else{buzz=!buzz;if(!buzz)navigator.vibrate?.(0)}
+ record('preference',a);settings();dlg.querySelector('[data-a="'+a+'"]').focus();if(phase!=='home')render(false,false);return}
+ if(a=='sample'){let sample=phase==='home'?'Sample turn. Turn right at the clock tower.':phase==='plan'?'Follow the signs for '+d()[0]+', '+d()[1]+'.':cue().slice(0,3).join('. ');say(sample);pulse();$('feedback').textContent=(sound||buzz?'Test cue. '+sample+' Check the enabled outputs.':'Enable speech or vibration to test an output.');return}
+ if(a==='trial'||a==='demo'){
+ pendingTrial=a==='demo'?['Demo',0]:['P'+$('pid').value.padStart(2,'0'),+$('seq').value];
+ if(phase==='home'||phase==='done'){loadPending();return}
+ modal('Replace this walk?','<p>The current position will be lost. Earlier events stay in this tab. The next walk is '+(a==='demo'?'a practice route':$('assigned').textContent)+'.</p>'+primary('replaceWalk','Replace walk')+btn('close','Keep current walk'));return}
+ if(a==='replaceWalk'){loadPending();return}
+ if(a=='export'){download();return}if(a=='selectcsv'){$('backup').select();return}
+ if(a=='clear'){modal('Clear this event log?','<p>Unsaved rows will be lost. Export a copy first.</p>'+primary('erase','Clear all rows')+btn('close','Cancel'));return}
+ if(a=='erase'){log=[];close();note('Log cleared');return}
+ if(a=='inject'&&!trial&&$('inject')){let next=$('inject').value;close();record('injected',next);transition(next,false);return}
+ if(a==='help'){modal('Practice a campus walk','<p>This is a scripted campus, with no live GPS or route service. Select a destination from the list and choose a path. At the fork, choose a direction. Open Route for “Where am I?”. Speech reads the screen and cannot hear you. Transit is a separate scripted example.</p>'+notice('If the position is uncertain','Use the sign in your surroundings. “Simulate location update” supplies the next matched reading. Check the entrance sign before confirming arrival.')+btn('close','Got it'));return}
+ if(a=='overview'){modal('Route overview',notice('Where am I?',locationText())+'<p>Campus bus stop → '+d()[3]+' → '+d()[0]+', '+d()[1]+'.</p>'+notice(routeName(phase=='plan'?draft:path),dist(phase=='plan'?draft:path)+' m · '+mins(phase=='plan'?draft:path)+' min. '+((phase=='plan'?draft:path)?'Passage access unknown.':d()[9]+'.'))+'<div class="smallmap">'+$('drawing').outerHTML.replace('id="drawing"','')+'</div>'+(phase=='walk'&&!trial?btn('change','Preview alternate path','Route'):'')+primary('close','Back to guide'));return}
+ if(a=='change'){modal('Switch to '+routeName(1-path)+'?',notice(dist(1-path)+' m · '+mins(1-path)+' min',path?d()[9]:'Garden passage access unknown.')+primary('apply','Confirm change')+btn('close','Cancel'));return}
+ if(a=='apply'&&!trial){close();draft=path=1-path;transition('walk');return}
+ if(a=='why'){modal('Why is the position uncertain?','<p>Two simulated readings point to different paths. The guide cannot tell which branch you took. It reads directions aloud if enabled and cannot hear you.</p>'+notice('Low confidence · 1 of 2 readings matches','Check for '+d()[3]+' before choosing a correction.')+primary('close','Return to guidance'));return}
+ if(a=='exit'||a=='finish'||(a=='home'&&trial)){askExit();return}
+ if(a=='leave'||a=='home'){close();if(a=='leave')record('session_end');if(trial)sound=buzz=false;begin();return}
+ if(a=='zin'||a=='zout'||a=='resetmap'){zoom=a=='resetmap'?1:Math.min(2.2,Math.max(.85,zoom+(a=='zin'?.3:-.3)));draw();map.querySelector('[data-a="'+a+'"]').focus({preventScroll:true});return}
+ if(a.startsWith('pick')){dest=+a[4];path=draft=0;zoom=1;transition('plan');return}
+ if(a.startsWith('route')&&!trial){draft=+a[5];render(false,false);pane.querySelector('[data-a="'+a+'"]').focus({preventScroll:true});$('live').textContent=routeName(draft)+' selected';return}
+ if(a=='start'){path=draft;record('guidance_start');transition('walk');return}
+ if(a=='audio'){sound=!sound;stop();record('voice_toggle');render(false,false);pane.querySelector('[data-a="audio"]').focus({preventScroll:true});if(sound)say(cue().slice(0,3).join('. '));note(sound?'Spoken guidance on':'Voice muted');return}
+ if(a=='replay'){let v=['uncertain','landmark','off','checking'].includes(phase)?cue()[0]+'. Last direction only. '+instruction():cue().slice(1,3).join('. ');say(v);note(v);return}
+ if(a=='left'||a=='right'){if(a!=turn()){offCause='turn';err++;record('wrong_turn',a);transition('off')}else transition('uncertain');return}
+ if(a==='inspect'){recover('landmark');transition('landmark');return}
+ if(a==='no')offCause='sign';
+ if(a==='reject')recover('landmark');
+ if(a=='cancelinspect'){transition('uncertain');return}
+ if(a=='fix'&&trial&&!staged){transition('uncertain');return}
+ if(a=='confirm'){record('user_confirmed_ms',Math.round(performance.now()-t0));transition('done');return}
+ if(a=='mismatch')record('entrance_mismatch');
+ let next={yes:'checking',no:'off',return:'checking',reject:'landmark',undo:prev,fix:'back',continue:'near',mismatch:'wrong',approach:'near',undoEntrance:'near',reopen:'near'}[a];if(next)transition(next)
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b)go(b.dataset.a)});
+new ResizeObserver(()=>draw()).observe(map);
+begin()
+</script>
+<!-- Lucide icon license
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</html>

@@ -37,7 +37,7 @@ button:disabled{cursor:default;opacity:1;background:#eff3f0;color:#425e53}
 @media(max-width:520px){.maplabel{font-size:12px}.mapnorth{font-size:12px}#map.travelling{height:clamp(165px,25dvh,237px)}.modes{flex-wrap:wrap}.modes>*{min-width:112px}}
 @media(max-width:355px){dialog{padding:16px}.tools{gap:0}.place .spot{height:40px;width:40px}}
 @media(forced-colors:active){button,.modes span{border:1px solid ButtonText}:focus-visible{outline-color:Highlight}}
-</style>
+@media(max-width:840px){#map:not(.travelling){min-height:248px}#map .maplabel{left:50%;transform:translateX(-50%);white-space:nowrap;top:4px;font-size:10px;padding:3px 7px}#map .mapnorth{display:none}#map .pin{transform:translate(-50%,-80%)}}</style>
 <header><div class="brand"><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#b9f3c0" d="M4 25 13 5l6 13z"/><path fill="#fff" d="m15 9 5-4 8 21-8-5z"/><circle cx="12" cy="24" r="3.5" fill="#f7b371"/></svg></div>Honest Pocket Guide</div><div class="tools" id="tools"></div></header>
 <main><section id="pane" aria-label="Walking guide"></section><section id="map" aria-label="Illustrative campus map"></section></main>
 <dialog id="modal" aria-labelledby="dialogTitle"></dialog><div id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></div><div id="toast" role="status"></div>
@@ -49,15 +49,23 @@ function icon(key,n=21){return '<svg aria-hidden="true" width="'+n+'" height="'+
 function btn(a,t,i='',cl='second',attr=''){return '<button class="'+cl+'" data-a="'+a+'" '+attr+'>'+(i?icon(i):'')+t+'</button>'}
 const ib=(a,i,l)=>btn(a,'',i,'ic','aria-label="'+l+'" title="'+l+'"'),primary=(a,t,i)=>btn(a,t,i,'primary');
 const places=[
-['Teaching Block A','East Entrance','West Entrance','the clock tower','GraduationCap',650,285,420,'right','Step-free approach'],
-['Campus Library','North Entrance','South Entrance','the book sculpture','LibraryBig',328,245,440,'left','Ramp beside the steps'],
-['Student Centre','Main Entrance','Garden Entrance','the fountain','Coffee',679,505,400,'right','Level path'],
-['Arts Hall','South Entrance','North Entrance','the stone arch','Drama',239,452,510,'left','Steps at the door'],
-['Science Building','West Entrance','East Entrance','the sundial','Telescope',504,145,540,'right','Access unknown'],
-['Sports Centre','Gate A','Gate B','the tennis courts','Dumbbell',806,355,610,'right','Ramp at Gate A']];
+['Teaching Block A','East Entrance','West Entrance','the clock tower','GraduationCap',740,480,'Step-free approach'],
+['Campus Library','North Entrance','South Entrance','the book sculpture','LibraryBig',245,290,'Ramp beside the steps'],
+['Student Centre','Main Entrance','Garden Entrance','the fountain','Coffee',785,290,'Level path'],
+['Arts Hall','South Entrance','North Entrance','the stone arch','Drama',210,480,'Steps at the door'],
+['Science Building','West Entrance','East Entrance','the sundial','Telescope',255,100,'Access unknown'],
+['Sports Centre','Gate A','Gate B','the tennis courts','Dumbbell',810,100,'Ramp at Gate A']];
 const schedule=['A1 B2 C3','A2 B1 C3','B3 C1 A2','B3 C2 A1','C2 A3 B1','C1 A3 B2','A1 C3 B2','A2 C3 B1','C2 B1 A3','C1 B2 A3','B3 A2 C1','B3 A1 C2'];
 let phase='home',dest=0,path=0,draft=0,sound=false,buzz=false,zoom=1,trial='',code='Demo',round=0,log=[],t0=performance.now(),loss=null,err=0,actions=0,lastFocus=null,saying='',toastTimer,session=0,firstRecovery=null,staged=false,prev='walk',query='',offCause='sign',pendingTrial=null;
-const d=()=>places[dest],dist=(r=path)=>d()[7]+(r?-60:0),mins=r=>Math.ceil(dist(r)/75),routeName=r=>r?'Garden path':'Main walk',turn=()=>path?(d()[8]=='left'?'right':'left'):d()[8],direction=()=>turn()=='right'?'ArrowRight':'ArrowLeft',instruction=()=>'Turn '+turn()+' at '+d()[3]+'.';
+const startPoint=[500,660], d=()=>places[dest];
+function track(v,r){
+ const x=v[5],y=v[6],side=Math.sign(x-500);
+ const fork=[500,y+100],end=[x,y];
+ return r?[startPoint,fork,[x-side*60,y],end]:[startPoint,fork,[x,y+100],[x,y+60],end];
+}
+const line=pts=>'M'+pts.map(p=>p.join(' ')).join(' L');
+const lengthOf=pts=>Math.round(pts.slice(1).reduce((n,[x,y],i)=>n+Math.hypot(x-pts[i][0],y-pts[i][1]),0));
+const dist=(r=path)=>lengthOf(track(d(),r)),ahead=()=>lengthOf(track(d(),path).slice(0,2)),remaining=()=>lengthOf(track(d(),path).slice(-2)),mins=r=>Math.ceil(dist(r)/75),routeName=r=>r?'Garden path':'Main walk',turn=()=>d()[5]>500?'right':'left',direction=()=>turn()=='right'?'ArrowRight':'ArrowLeft',instruction=()=>'Turn '+turn()+' at '+d()[3]+'.';
 function record(evt,value=''){log.push([code,round,trial||'Demo',session,Math.round(performance.now()-t0),dest+1,path,phase,evt,value,Number(sound),Number(buzz),err])}
 function note(v){$('toast').textContent=v;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',2400)}
 function say(msg){saying=msg;if(!sound)return;if(!window.speechSynthesis){note('Speech unavailable. Follow the text.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(msg);u.lang='en-US';u.rate=.93;u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))note('Speech unavailable. Follow the text.')};speechSynthesis.speak(u)}
@@ -66,53 +74,53 @@ function stop(){window.speechSynthesis?.cancel();if(navigator.vibrate)navigator.
 function campus(){
  let seed=45,rand=()=>((seed=seed*16807%2147483647)/2147483647);
  let art='<rect x="-900" y="-500" width="3000" height="2000" fill="#e9edde"/>';
- let roads=['M-200 136 Q280 102 420 59 T1200 10','M-160 650 Q200 510 396 594T1240 656','M120 -300L155 295 Q197 570 84 1000','M383 -200L424 335L392 850','M887 -180L880 440Q855 602 790 1000','M-50 330Q180 300 430 356L1050 440','M710 -50L701 185L774 413L774 600'];
- for(let w of [30,25])for(let r of roads)art+='<path d="'+r+'" fill="none" stroke="'+(w==30?'#d7dacc':'#fffef9')+'" stroke-width="'+w+'"/>';
- art+='<path d="M-100 426Q42 341 80 388T104 504Q70 550 -99 573ZM561 675Q616 596 703 649T855 787L421 829Z" fill="#acd6dd" stroke="#cde5d7" stroke-width="14"/>';
- function building(x,y,w,h,r=0){return '<g transform="translate('+x+' '+y+') rotate('+r+')"><rect y="7" width="'+w+'" height="'+h+'" rx="5" fill="#b6b6a9"/><rect width="'+w+'" height="'+h+'" rx="4" fill="#eadcc9" stroke="#cdbfae" stroke-width="2"/><rect x="6" y="6" width="'+(w-12)+'" height="'+(h-12)+'" rx="2" fill="#ded0bb" stroke="#f6eada" stroke-width="2"/></g>'}
- for(let [x,y,w,h,a] of [[5,160,70,101,-8],[208,138,45,108,-7],[272,164,89,40,-6],[269,234,64,34,-6],[503,103,110,51,-4],[575,146,38,63,-4],[479,243,57,48,8],[582,226,66,81,0],[578,299,36,32,0],[669,301,47,32,0],[757,242,73,80,-12],[621,466,92,52,6],[666,514,44,36,6],[174,418,106,53,-6],[218,489,76,37,-6],[311,394,47,103,8],[802,468,43,62,4],[510,455,47,56,4],[60,14,53,61,0],[907,127,117,87,10],[880,534,88,67,10],[207,645,125,91,12],[448,694,62,59,0]])art+=building(x,y,w,h,a);
- art+='<g transform="translate(734 120) rotate(-7)"><rect width="104" height="91" rx="7" fill="#93c2a8"/><path d="M12 12H92V79H12ZM12 45H92M52 12V79M29 12V79M75 12V79" stroke="#f5fff4" stroke-width="2" fill="none"/></g>';
- for(let [x,y] of [[234,338],[511,392],[620,82],[306,302],[865,271],[784,589],[345,559],[593,565],[373,160],[576,420],[221,387],[65,221],[34,641],[913,385],[824,53],[735,495],[350,680],[51,580],[426,214]]){
- for(let j=0;j<12;j++){let X=x+rand()*84-42,Y=y+rand()*54-27,r=5+rand()*6;art+='<circle cx="'+(X+1)+'" cy="'+(Y+3)+'" r="'+r+'" fill="#88aa85"/><circle cx="'+X+'" cy="'+Y+'" r="'+r+'" fill="'+['#b2d29f','#a2c99b','#c3dcae'][j%3]+'"/>'}}
- for(let [x,y,r,s] of [[225,592,10,'CAMPUS DRIVE'],[769,395,7,'COLLEGE ROAD'],[407,325,-94,'UNIVERSITY WALK'],[107,483,-88,'LAKE WALK']])art+='<text transform="translate('+x+' '+y+') rotate('+r+')" font-size="11" fill="#284338" paint-order="stroke" stroke="white" stroke-width="3" letter-spacing="2" font-weight="600">'+s+'</text>';
+ const stroke=(pts,color,w)=>'<path d="'+line(pts)+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
+ for(const v of places){
+  const x=v[5],y=v[6],k=Math.sign(x-500);
+  art+='<g transform="translate(500 '+y+') scale('+k+' 1)"><rect x="24" y="-12" width="'+(Math.abs(x-500)-48)+'" height="94" rx="28" fill="#c6e1b8"/>';
+  for(let i=0;i<25;i++){let a=35+rand()*(Math.abs(x-500)-72),b=rand()*74;art+='<circle cx="'+a+'" cy="'+b+'" r="'+(5+rand()*7)+'" fill="'+['#8fbc87','#a9cd95','#7cad87'][i%3]+'"/>'}
+  art+='</g><g transform="translate('+(x-54)+' '+(y-63)+')"><rect width="108" height="50" rx="6" fill="#d8c6ae" stroke="#b9af99" stroke-width="3"/><rect x="8" y="7" width="92" height="35" rx="3" fill="#eadcc9"/></g>';
+ }
+ for(let [c,w] of [['#ccd2c6',34],['#fffef9',28]]){
+  for(let x of [105,500,895])art+=stroke([[x,-300],[x,1100]],c,w);
+  for(let y of [200,390,580,660])art+=stroke([[-500,y],[1500,y]],c,w);
+  for(let v of places)art+=stroke(track(v,0).slice(2),c,w);
+ }
+ for(let v of places){
+  const pts=track(v,1).slice(1);
+  art+=stroke(pts,'#96b586',19)+stroke(pts,'#fff0c9',14);
+ }
+ for(let [x,y,name] of [[500,723,'CAMPUS DRIVE'],[500,-5,'NORTH CAMPUS']])art+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="14" fill="#456151" letter-spacing="3">'+name+'</text>';
  return art}
 const base=campus();
 function draw(){
- let home=phase=='home',r=phase=='plan'?draft:path, x=d()[5],y=d()[6], fork=r?(d()[8]=="right"?x+72:x-72):446,fy=Math.min(y+55,538),start=[456,602], route='M456 602 L'+fork+' 565 V'+fy+' H'+x+' V'+y;
- if(dest==4&&!r){fork=446}
- let atEnd=['near','wrong','done'].includes(phase),pos=home||phase=='plan'||phase=='walk'?start:atEnd?[x,y]:phase=='back'?[x,fy]:phase=='off'?[fork+(turn()=='left'?53:-53),fy]:[fork,fy];
- let W=map.clientWidth,H=map.clientHeight,small=W<580, boxW=Math.max(small?1020:870,(small?765:610)*W/H)/zoom,boxH=boxW*H/W,cx=zoom==1?(small?510:490):home?487:pos[0],cy=zoom==1?(small?395:360):home?372:pos[1];
+ let home=phase=='home',r=phase=='plan'?draft:path, x=d()[5],y=d()[6], pts=track(d(),r),[start,[fork,fy]]=pts,route=line(pts);
+ let atEnd=['near','wrong','done'].includes(phase),pos=home||phase=='plan'||phase=='walk'?start:atEnd?[x,y]:phase=='back'?pts.at(-2):phase=='off'?[fork+(turn()=='left'?53:-53),fy]:[fork,fy];
+ let W=map.clientWidth,H=map.clientHeight,small=W<580,boxW=Math.max(small?980:920,850*W/H)/zoom,boxH=boxW*H/W,cx=zoom==1?500:home?500:pos[0],cy=zoom==1?365:home?365:pos[1];
  let point=(a,b)=>'left:'+((a-cx)/boxW*100+50)+'%;top:'+((b-cy)/boxH*100+50)+'%;';
  let lines=home?'':'<path d="'+route+'" stroke="#fff" fill="none" stroke-width="18" stroke-linejoin="round"/><path d="'+route+'" stroke="#00624e" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" '+(['uncertain','landmark','checking'].includes(phase)?'stroke-dasharray="16 10"':'')+'/>';
  let ring=[ 'uncertain','landmark','checking' ].includes(phase)?'<circle r="76" fill="#f3bc5240" stroke="#753800" stroke-dasharray="9 7" stroke-width="3"/>':'';
  let pt='<g transform="translate('+pos.join(' ')+')">'+ring+'<circle r="32" fill="#2760cf24"/><circle r="16" fill="#245ac1" stroke="white" stroke-width="5"/><path d="M0 -10L-7 7L0 3L7 7Z" fill="white"/></g>';
  
- const occupied=[];
- function pinPoint(px,py){
-   if(!home||innerWidth>840)return point(px,py);
-   let xx=Math.min(W-25,Math.max(25,((px-cx)/boxW+.5)*W)),yy=Math.min(H-45,Math.max(48,((py-cy)/boxH+.5)*H-10));
-   let choices=[];for(let i=25;i<=W-24;i+=4)for(let j=62;j<=H-43;j+=4)if(!occupied.some(([x,y])=>Math.abs(i-x)<49&&Math.abs(j-y)<49))choices.push([i,j,(xx-i)**2+(yy-j)**2]);
-   let [a,b]=choices.sort((u,v)=>u[2]-v[2])[0]||[xx,yy];occupied.push([a,b]);return 'left:'+a+'px;top:'+b+'px;transform:translate(-50%,-50%);'
- }
  let pin=places.map((v,i)=>{let px=v[5],py=v[6];if(home&&query.trim()&&!v.slice(0,2).join(' ').toLowerCase().includes(query.trim().toLowerCase())||!home&&i!=dest||Math.abs(px-cx)>boxW*.48||Math.abs(py-cy)>boxH*.48)return '';
  let label='<b>'+v[0]+'</b><i>'+icon(v[4],19)+'</i>';
- return home?'<button class="pin" aria-label="Choose '+v[0]+'" data-a="pick'+i+'" style="'+pinPoint(px,py)+'">'+label+'</button>':'<div class="pin active" style="'+pinPoint(px,py)+'">'+label+'</div>'}).join('');
+ return home?'<button class="pin" aria-label="Choose '+v[0]+'" data-a="pick'+i+'" style="'+point(px,py)+'">'+label+'</button>':'<div class="pin active" style="'+point(px,py)+'">'+label+'</div>'}).join('');
  map.innerHTML='<svg id="drawing" viewBox="'+[cx-boxW/2,cy-boxH/2,boxW,boxH].join(' ')+'" aria-hidden="true">'+base+lines+pt+'</svg>'+pin+(home&&zoom==1?'<span class="starttag" style="'+point(...start)+'">'+icon('BusFront',15)+'Bus stop</span>':'')+'<div class="maplabel row">'+icon('Map',17)+'Campus simulation</div><div class="mapnorth">'+icon('Navigation',16)+' N</div><div class="maptools">'+ib('zin','Plus','Zoom in')+ib('zout','Minus','Zoom out')+ib('resetmap','LocateFixed','Reset map')+'</div>';
 }
 const notice=(title,body,cl='')=>'<div class="notice '+cl+'"><strong>'+title+'</strong><p>'+body+'</p></div>';
 function list(){
- let a=places.map((p,i)=>!p.slice(0,2).join(' ').toLowerCase().includes(query.trim().toLowerCase())?'':btn('pick'+i,'<span class="spot c'+i+'">'+icon(p[4],24)+'</span><span><strong>'+p[0]+'</strong><small>'+p[1]+'</small></span><span class="dist">'+p[7]+' m</span>'+icon('ChevronRight',18),'','place')).join('');
+ let a=places.map((p,i)=>!p.slice(0,2).join(' ').toLowerCase().includes(query.trim().toLowerCase())?'':btn('pick'+i,'<span class="spot c'+i+'">'+icon(p[4],24)+'</span><span><strong>'+p[0]+'</strong><small>'+p[1]+'</small></span><span class="dist">'+lengthOf(track(p,0))+' m</span>'+icon('ChevronRight',18),'','place')).join('');
  $('places').innerHTML=a||'<p>No matching entrance. Try “Library” or clear the search.</p>'; $('counter').textContent=(a.match(/data-a=/g)||[]).length+((a.match(/data-a=/g)||[]).length===1?' place':' places')
 }
 function cue(){
  const a=d(),land=a[3],ins=instruction(),ent=a[1];
  return ({
- walk:['On route','Turn '+turn()+' in 80 m','Look for '+land+'.',direction()],
+ walk:['On route','Turn '+turn()+' in '+ahead()+' m','Look for '+land+'.',direction()],
  uncertain:['Location uncertain','Let’s check your position','The signal is weak. Pause at a safe spot and check a landmark.','CircleHelp'],
  landmark:['Check a landmark','Can you see '+land+'?','Check the sign in front of you before continuing.','Eye'],
  off:['Off route','Return to the fork',offCause==='turn'?'You chose the other branch. Return to the fork or check the landmark before continuing.':'The sign differs from the planned route. You can recheck it or retrace your steps.','Undo2'],
  checking:['Checking position','Waiting for a location update','Keep the last direction in view. A new position must match the planned path.','LocateFixed'],
- back:['Back on route','Go straight for 60 m','The latest position matches the route. Look for '+ent+'.','ArrowUp'],
+ back:['Back on route','Go straight for '+remaining()+' m','The latest position matches the route. Look for '+ent+'.','ArrowUp'],
  near:['Near destination','Do you see '+ent+'?','Compare the entrance name on the sign with your destination.','DoorOpen'],
  wrong:['Different entrance','Continue to '+ent,'Stay by the building and follow the entrance signs. Your destination has not changed.','Milestone'],
  done:['Arrival confirmed','You’ve arrived','You confirmed '+a[0]+', '+ent+'.','CheckCircle2']
@@ -122,11 +130,11 @@ function render(focus=true,announce=true){
  if(!$('tools').children.length)$('tools').innerHTML=btn('study','<span>Study tools</span>','FlaskConical','studyicon','aria-label="Study tools"')+ib('settings','SlidersHorizontal','Guidance settings')+ib('help','CircleHelp','Help');
  if(trial)s+='<div class="trial">'+code+' &nbsp; / &nbsp; Trial '+round+' &nbsp; / &nbsp; '+trial+' &nbsp; '+(sound?'Speech on':'Visual')+(buzz?' + vibration':'')+'</div>';
  if(home){
- s+='<div class="modes" role="group" aria-label="Travel mode"><span>'+icon('Footprints')+'Walking</span>'+btn('transit','Transit','BusFront','')+'</div><div class="eyebrow row">'+icon('LocateFixed',17)+'Campus bus stop</div><h1>Where to?</h1><p>Choose a building and its entrance.</p><label class="search">'+icon('Search')+'<input type="search" id="query" aria-label="Search buildings or entrances" placeholder="Search buildings or entrances"></label><div class="between"><strong>Campus destinations</strong><span id="counter" class="mini" aria-live="polite"></span></div><div id="places"></div>';
+ s+='<div class="modes" role="group" aria-label="Travel mode"><span>'+icon('Footprints')+'Walking</span>'+btn('transit','Transit','BusFront','')+'</div><div class="eyebrow row">'+icon('LocateFixed',17)+'Campus bus stop</div><h1>Where to?</h1><p>Distances follow Main walk. Choose a destination.</p><label class="search">'+icon('Search')+'<input type="search" id="query" aria-label="Search buildings or entrances" placeholder="Search buildings or entrances"></label><div class="between"><strong>Campus destinations</strong><span id="counter" class="mini" aria-live="polite"></span></div><div id="places"></div>';
  }else{
  s+='<div class="row topline">'+ib(plan?'home':'exit','ArrowLeft',plan?'Back to destinations':'Leave guidance')+'<div class="dest">'+a[0]+'<small>'+a[1]+'</small></div>'+ib('overview','Map','Route overview')+'</div>';
  if(plan){
- s+='<div class="eyebrow">Walking from the bus stop</div><h1>Choose your path</h1><p>Look for '+a[3]+' on the way to the '+a[1]+'.</p>'+(trial?[0]:[0,1]).map(i=>btn('route'+i,'<span><strong>'+routeName(i)+' &nbsp; '+mins(i)+' min</strong><small>'+dist(i)+' m · '+(i?'Passage access unknown':a[9])+'</small></span>',i==draft?'CheckCircle2':'Route','option '+(i==draft?'on':''),'aria-pressed="'+(i==draft)+'"')).join('')+notice('Your entrance',a[1]+'. '+(draft?'Check the garden gate before continuing.':a[9]+'.'))+primary('start','Start walking','Footprints')+btn('settings','Guidance settings','SlidersHorizontal');
+ s+='<div class="eyebrow">Walking from the bus stop</div><h1>Choose your path</h1><p>Look for '+a[3]+' on the way to the '+a[1]+'.</p>'+(trial?[0]:[0,1]).map(i=>btn('route'+i,'<span><strong>'+routeName(i)+' &nbsp; '+mins(i)+' min</strong><small>'+dist(i)+' m · '+(i?'Garden shortcut · access unknown':a[7])+'</small></span>',i==draft?'CheckCircle2':'Route','option '+(i==draft?'on':''),'aria-pressed="'+(i==draft)+'"')).join('')+notice('Your entrance',a[1]+'. '+(draft?'Take the diagonal trail through the trees. Check the gate.':a[7]+'. Follow the wide paved walk.'))+primary('start','Start walking','Footprints')+btn('settings','Guidance settings','SlidersHorizontal');
  }else{
  let [status,title,detail,ic]=cue(),warn=['uncertain','landmark','checking'].includes(phase),bad=['off','wrong'].includes(phase),big=['walk','back','done'].includes(phase);
  s+='<div class="badge '+(warn?'warn':bad?'bad':'')+'">'+icon(warn?'CircleHelp':bad?'TriangleAlert':'CheckCircle2',17)+status+'</div>'+(big?'<div class="turn">'+icon(ic,40)+'<h1>'+title+'</h1><p>'+detail+'</p></div>':'<h1>'+title+'</h1><p>'+detail+'</p>');
@@ -144,7 +152,7 @@ function render(focus=true,announce=true){
  wrong:primary('approach','Check the next entrance','DoorOpen')+btn('undoEntrance','Undo','Undo2'),
  done:primary('reopen','Reopen guidance','RotateCcw')+btn('finish','End walk','Flag')
  })[phase];
- if(phase=='walk'||phase=='back')s+='<div class="hr"></div><div class="row routeinfo">'+icon('Flag')+'<span><b>'+a[1]+'</b><small>'+routeName(path)+' · '+(phase=='walk'?dist()+' m total':'60 m remaining')+'</small></span></div>';
+ if(phase=='walk'||phase=='back')s+='<div class="hr"></div><div class="row routeinfo">'+icon('Flag')+'<span><b>'+a[1]+'</b><small>'+routeName(path)+' · '+(phase=='walk'?dist()+' m total':remaining()+' m remaining')+'</small></span></div>';
  }
  }
  pane.innerHTML=s;pane.className=home?'home':'';map.className=home||plan?'':'travelling'; if(home){$('query').value=query;list();$('query').oninput=e=>{query=e.target.value;list();draw()}}
@@ -194,10 +202,10 @@ function loadPending(){
  close();if(pid==='Demo')sound=buzz=false;begin(pid,n)
 }
 function locationText(){
- if(phase==='plan'||phase==='walk')return 'Campus bus stop. The fork by '+d()[3]+' is 80 m ahead.';
+ if(phase==='plan'||phase==='walk')return 'Campus bus stop. The fork by '+d()[3]+' is '+ahead()+' m ahead.';
  if(['uncertain','landmark','checking'].includes(phase))return 'Low confidence. Last known approach to '+d()[3]+'. Check a sign before proceeding.';
  if(phase==='off')return 'The route and your last choice disagree. Check the sign or return to the fork.';
- if(phase==='back')return 'A new simulated reading matches the last leg. Walk straight for 60 m.';
+ if(phase==='back')return 'A new simulated reading matches the last leg. Walk straight for '+remaining()+' m.';
  if(phase==='done')return 'You confirmed '+d()[1]+'. Reopen guidance to correct your answer.';
  return 'Near '+d()[0]+'. The right entrance still needs your confirmation.'
 }
@@ -257,8 +265,8 @@ function go(a){
  if(a=='erase'){log=[];close();note('Log cleared');return}
  if(a=='inject'&&!trial&&$('inject')){let next=$('inject').value;close();record('injected',next);transition(next,false);return}
  if(a==='help'){modal('Practice a campus walk','<p>This is a scripted campus, with no live GPS or route service. Select a destination from the list and choose a path. At the fork, choose a direction. Open Route for “Where am I?”. Speech reads the screen and cannot hear you. Transit is a separate scripted example.</p>'+notice('If the position is uncertain','Use the sign in your surroundings. “Simulate location update” supplies the next matched reading. Check the entrance sign before confirming arrival.')+btn('close','Got it'));return}
- if(a=='overview'){modal('Route overview',notice('Where am I?',locationText())+'<p>Campus bus stop → '+d()[3]+' → '+d()[0]+', '+d()[1]+'.</p>'+notice(routeName(phase=='plan'?draft:path),dist(phase=='plan'?draft:path)+' m · '+mins(phase=='plan'?draft:path)+' min. '+((phase=='plan'?draft:path)?'Passage access unknown.':d()[9]+'.'))+'<div class="smallmap">'+$('drawing').outerHTML.replace('id="drawing"','')+'</div>'+(phase=='walk'&&!trial?btn('change','Preview alternate path','Route'):'')+primary('close','Back to guide'));return}
- if(a=='change'){modal('Switch to '+routeName(1-path)+'?',notice(dist(1-path)+' m · '+mins(1-path)+' min',path?d()[9]:'Garden passage access unknown.')+primary('apply','Confirm change')+btn('close','Cancel'));return}
+ if(a=='overview'){modal('Route overview',notice('Where am I?',locationText())+'<p>Campus bus stop → '+d()[3]+' → '+d()[0]+', '+d()[1]+'.</p>'+notice(routeName(phase=='plan'?draft:path),dist(phase=='plan'?draft:path)+' m · '+mins(phase=='plan'?draft:path)+' min. '+((phase=='plan'?draft:path)?'Garden shortcut · access unknown.':d()[7]+'.'))+'<div class="smallmap">'+$('drawing').outerHTML.replace('id="drawing"','')+'</div>'+(phase=='walk'&&!trial?btn('change','Preview alternate path','Route'):'')+primary('close','Back to guide'));return}
+ if(a=='change'){modal('Switch to '+routeName(1-path)+'?',notice(dist(1-path)+' m · '+mins(1-path)+' min',path?d()[7]:'Garden passage access unknown.')+primary('apply','Confirm change')+btn('close','Cancel'));return}
  if(a=='apply'&&!trial){close();draft=path=1-path;transition('walk');return}
  if(a=='why'){modal('Why is the position uncertain?','<p>Two simulated readings point to different paths. The guide cannot tell which branch you took. It reads directions aloud if enabled and cannot hear you.</p>'+notice('Low confidence · 1 of 2 readings matches','Check for '+d()[3]+' before choosing a correction.')+primary('close','Return to guidance'));return}
  if(a=='exit'||a=='finish'||(a=='home'&&trial)){askExit();return}
